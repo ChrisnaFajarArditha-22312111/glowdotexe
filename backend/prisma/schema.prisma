@@ -21,3 +21,14 @@ model Product {
   slug        String   @unique
   category    String
   skinType    String
+  concern     String
+  price       Int
+  description String
+  ingredients String
+  imageUrl    String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PartnerApplication {
