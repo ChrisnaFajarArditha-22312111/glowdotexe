@@ -43,3 +43,18 @@ export async function verifyAdminToken(
 }
 
 export async function getAdminFromRequest(
+  req: NextRequest
+): Promise<AdminPayload | null> {
+  const authHeader = req.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    const token = authHeader.slice(7).trim();
+    if (token) return verifyAdminToken(token);
+  }
+
+  const cookieToken = req.cookies.get(TOKEN_COOKIE_NAME)?.value;
+  if (cookieToken) {
+    return verifyAdminToken(cookieToken);
+  }
+
+  return null;
+}
