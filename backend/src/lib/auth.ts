@@ -28,3 +28,18 @@ export async function verifyAdminToken(
   token: string
 ): Promise<AdminPayload | null> {
   try {
+    const { payload } = await jwtVerify(token, getSecretKey());
+    if (!payload.sub || typeof payload.email !== "string") {
+      return null;
+    }
+    return {
+      sub: payload.sub,
+      email: payload.email,
+      name: typeof payload.name === "string" ? payload.name : "Admin",
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function getAdminFromRequest(
