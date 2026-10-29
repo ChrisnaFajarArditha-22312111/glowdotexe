@@ -29,3 +29,35 @@ export async function POST(req: NextRequest) {
     const valid = await bcrypt.compare(
       parsed.data.password,
       admin.passwordHash
+    );
+    if (!valid) {
+      return fail("Email atau password salah", 401);
+    }
+
+    const token = await signAdminToken({
+      sub: String(admin.id),
+      email: admin.email,
+      name: admin.name,
+    });
+
+    const response = ok({
+      token,
+      admin: {
+        id: admin.id,
+        email: admin.email,
+        name: admin.name,
+      },
+    });
+
+    response.cookies.set(TOKEN_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+
+    return response;
+  } catch {
+    return fail("Gagal memproses login", 500);
+  }
+}
