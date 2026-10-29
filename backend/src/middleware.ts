@@ -25,3 +25,31 @@ export function middleware(req: NextRequest) {
       preflight.headers.set(
         "Access-Control-Allow-Methods",
         "GET,POST,PATCH,DELETE,OPTIONS"
+      );
+      preflight.headers.set(
+        "Access-Control-Allow-Headers",
+        "Content-Type, Authorization"
+      );
+    }
+    return preflight;
+  }
+
+  const res = NextResponse.next();
+  if (allowedOrigin) {
+    res.headers.set("Access-Control-Allow-Origin", allowedOrigin);
+    res.headers.set("Access-Control-Allow-Credentials", "true");
+    res.headers.set(
+      "Access-Control-Allow-Methods",
+      "GET,POST,PATCH,DELETE,OPTIONS"
+    );
+    res.headers.set(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization"
+    );
+  }
+  return res;
+}
+
+export const config = {
+  matcher: "/api/:path*",
+};
