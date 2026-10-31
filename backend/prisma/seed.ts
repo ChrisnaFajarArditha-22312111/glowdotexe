@@ -42,3 +42,48 @@ const SEED_PRODUCTS = [
       "Pembersih wajah bertekstur susu yang lembut untuk mengangkat debu sekaligus menjaga kelembapan alami kulit kering.",
     ingredients: "Oat Kernel Extract, Ceramide NP, Squalane, Glycerin",
     imageUrl: "https://placehold.co/600x600/fef9c3/854d0e?text=Milk+Cleanser",
+    isActive: true,
+  },
+  {
+    name: "Glowify Matcha Pore Gel Cleanser",
+    slug: "glowify-matcha-pore-gel-cleanser",
+    category: "cleanser",
+    skinType: "combination",
+    concern: "acne",
+    price: 88000,
+    description:
+      "Gel pembersih dengan ekstrak matcha dan antioksidan untuk menyegarkan area T-zone tanpa mengeringkan pipi.",
+    ingredients: "Camellia Sinensis Leaf Extract, Panthenol, Zinc PCA, Betaine",
+    imageUrl: "https://placehold.co/600x600/d1fae5/065f46?text=Matcha+Cleanser",
+    isActive: true,
+  },
+  {
+    name: "Glowify Brightening Rice Wash",
+    slug: "glowify-brightening-rice-wash",
+    category: "cleanser",
+    skinType: "all",
+    concern: "dullness",
+    price: 84000,
+    description:
+      "Pembersih wajah dengan ekstrak beras fermentasi untuk membantu kulit tampak lebih bersih dan cerah alami.",
+    ingredients: "Oryza Sativa Extract, Niacinamide, Licorice Root, Glycerin",
+    imageUrl: "https://placehold.co/600x600/f3f4f6/374151?text=Rice+Wash",
+    isActive: true,
+  },
+  {
+    name: "Glowify Micellar Soothing Gel",
+    slug: "glowify-micellar-soothing-gel",
+    category: "cleanser",
+    skinType: "sensitive",
+    concern: "hydration",
+    price: 76000,
+    description:
+      "Gel pembersih bebas pewangi yang mengangkat sisa sunscreen dan makeup ringan dalam satu langkah.",
+    ingredients: "Chamomile Extract, Allantoin, Hyaluronic Acid, Panthenol",
+    imageUrl: "https://placehold.co/600x600/e0e7ff/3730a3?text=Micellar+Gel",
+    isActive: true,
+  },
+
+  // 7-12: Toner
+  {
+    name: "Glowify Cica Calming Toner",
