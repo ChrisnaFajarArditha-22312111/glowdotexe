@@ -87,3 +87,47 @@ const SEED_PRODUCTS = [
   // 7-12: Toner
   {
     name: "Glowify Cica Calming Toner",
+    slug: "glowify-cica-calming-toner",
+    category: "toner",
+    skinType: "sensitive",
+    concern: "barrier",
+    price: 92000,
+    description:
+      "Toner hidrasi ringan untuk menenangkan kemerahan dan mengembalikan kelembapan setelah mencuci muka.",
+    ingredients: "Centella Asiatica 5%, Madecassoside, Hyaluronic Acid, Beta-Glucan",
+    imageUrl: "https://placehold.co/600x600/e0f2fe/075985?text=Cica+Toner",
+    isActive: true,
+  },
+  {
+    name: "Glowify BHA Pore Refining Toner",
+    slug: "glowify-bha-pore-refining-toner",
+    category: "toner",
+    skinType: "oily",
+    concern: "acne",
+    price: 98000,
+    description:
+      "Toner eksfoliasi ringan untuk membantu mengangkat sel kulit mati dan mengontrol produksi sebum.",
+    ingredients: "Betaine Salicylate 2%, Witch Hazel, Niacinamide, Tea Tree",
+    imageUrl: "https://placehold.co/600x600/dcfce7/14532d?text=BHA+Toner",
+    isActive: true,
+  },
+  {
+    name: "Glowify 7x Hyalu Dew Essence Toner",
+    slug: "glowify-7x-hyalu-dew-essence-toner",
+    category: "toner",
+    skinType: "dry",
+    concern: "hydration",
+    price: 105000,
+    description:
+      "Essence toner dengan 7 ukuran molekul Hyaluronic Acid untuk hidrasi mendalam hingga lapisan kulit.",
+    ingredients: "Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Panthenol, Trehalose",
+    imageUrl: "https://placehold.co/600x600/dbeafe/1e40af?text=Hyalu+Toner",
+    isActive: true,
+  },
+  {
+    name: "GlowifyPHA Glow Exfoliating Toner",
+    slug: "glowify-pha-glow-exfoliating-toner",
+    category: "toner",
+    skinType: "combination",
+    concern: "dullness",
+    price: 102000,
