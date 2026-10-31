@@ -10,7 +10,6 @@ Proyek ini dikerjakan oleh tiga orang dengan fokus **frontend, backend, dan CMS*
 
 | Fitur | Kegunaan |
 | --- | --- |
-| Skin Quiz | Menjawab pertanyaan tentang kulit untuk mendapat saran rutinitas dan produk. |
 | Glow AI | Bertanya tentang kandungan produk dan perawatan kulit sehari-hari. |
 | Katalog & keranjang | Menelusuri produk berdasarkan kategori dan menyimpan produk pilihan. |
 | Pendaftaran mitra | Mengirim pengajuan kerja sama untuk klinik, toko, atau reseller. |
