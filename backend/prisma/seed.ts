@@ -131,3 +131,48 @@ const SEED_PRODUCTS = [
     skinType: "combination",
     concern: "dullness",
     price: 102000,
+    description:
+      "Toner eksfoliasi lembut dengan PHA yang membantu menghaluskan tekstur kulit tanpa rasa perih.",
+    ingredients: "Gluconolactone 3%, Lactic Acid, Niacinamide, Aloe Vera",
+    imageUrl: "https://placehold.co/600x600/fef3c7/92400e?text=PHA+Toner",
+    isActive: true,
+  },
+  {
+    name: "Glowify Rose Water Balancing Toner",
+    slug: "glowify-rose-water-balancing-toner",
+    category: "toner",
+    skinType: "all",
+    concern: "hydration",
+    price: 89000,
+    description:
+      "Toner penyegar dengan air mawar damask untuk menyeimbangkan pH kulit dan memberi kesegaran instan.",
+    ingredients: "Rosa Damascena Flower Water, Glycerin, Allantoin, Panthenol",
+    imageUrl: "https://placehold.co/600x600/ffe4e6/9f1239?text=Rose+Toner",
+    isActive: true,
+  },
+  {
+    name: "Glowify Mugwort Barrier Mist Toner",
+    slug: "glowify-mugwort-barrier-mist-toner",
+    category: "toner",
+    skinType: "sensitive",
+    concern: "acne",
+    price: 96000,
+    description:
+      "Toner semprot praktis dengan ekstrak mugwort untuk meredakan kulit reaktif dan berjerawat.",
+    ingredients: "Artemisia Vulgaris Extract, Centella Asiatica, Ceramide NP",
+    imageUrl: "https://placehold.co/600x600/ecfccb/3f6212?text=Mugwort+Toner",
+    isActive: true,
+  },
+
+  // 13-18: Serum
+  {
+    name: "Glowify Niacinamide 10% Glow Serum",
+    slug: "glowify-niacinamide-10-glow-serum",
+    category: "serum",
+    skinType: "combination",
+    concern: "dullness",
+    price: 119000,
+    description:
+      "Serum pencerah harian untuk membantu menyamarkan noda bekas jerawat dan meratakan warna kulit.",
+    ingredients: "Niacinamide 10%, Zinc PCA 1%, Alpha Arbutin, Licorice Root Extract",
+    imageUrl: "https://placehold.co/600x600/fef3c7/92400e?text=Niacinamide+Serum",
