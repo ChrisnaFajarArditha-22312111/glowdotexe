@@ -221,3 +221,47 @@ const SEED_PRODUCTS = [
     name: "Glowify Bakuchiol Youth Renewal Serum",
     slug: "glowify-bakuchiol-youth-renewal-serum",
     category: "serum",
+    skinType: "sensitive",
+    concern: "aging",
+    price: 145000,
+    description:
+      "Alternatif retinol berbasis tumbuhan yang lembut untuk membantu menyamarkan garis halus tanpa iritasi.",
+    ingredients: "Bakuchiol 1%, Squalane, Ceramide NP, Bisabolol",
+    imageUrl: "https://placehold.co/600x600/f3e8ff/6b21a8?text=Bakuchiol+Serum",
+    isActive: true,
+  },
+  {
+    name: "Glowify B5 Deep Barrier Serum",
+    slug: "glowify-b5-deep-barrier-serum",
+    category: "serum",
+    skinType: "dry",
+    concern: "barrier",
+    price: 124000,
+    description:
+      "Serum pemulih skin barrier dengan Panthenol B5 tinggi untuk kulit dehidrasi dan mudah mengelupas.",
+    ingredients: "Panthenol 5%, Madecassoside, Sodium Hyaluronate, Allantoin",
+    imageUrl: "https://placehold.co/600x600/e0f2fe/0369a1?text=B5+Barrier+Serum",
+    isActive: true,
+  },
+
+  // 19-24: Moisturizer
+  {
+    name: "Glowify 5x Ceramide Barrier Gel",
+    slug: "glowify-5x-ceramide-barrier-gel",
+    category: "moisturizer",
+    skinType: "dry",
+    concern: "hydration",
+    price: 129000,
+    description:
+      "Pelembap gel-cream dengan 5 jenis ceramide untuk mengunci kelembapan dan memperkuat skin barrier.",
+    ingredients: "Ceramide NP, Ceramide AP, Ceramide EOP, Squalane, Hyaluronic Acid",
+    imageUrl: "https://placehold.co/600x600/ede9fe/5b21b6?text=Ceramide+Gel",
+    isActive: true,
+  },
+  {
+    name: "Glowify Oil-Free Matte Moisturizer",
+    slug: "glowify-oil-free-matte-moisturizer",
+    category: "moisturizer",
+    skinType: "oily",
+    concern: "acne",
+    price: 109000,
