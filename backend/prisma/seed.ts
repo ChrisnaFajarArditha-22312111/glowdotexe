@@ -310,3 +310,48 @@ const SEED_PRODUCTS = [
     imageUrl: "https://placehold.co/600x600/fef9c3/713f12?text=Bright+Gel",
     isActive: true,
   },
+  {
+    name: "Glowify Daily Hydra Water Cream",
+    slug: "glowify-daily-hydra-water-cream",
+    category: "moisturizer",
+    skinType: "all",
+    concern: "hydration",
+    price: 105000,
+    description:
+      "Pelembap berbahan dasar air yang menyegarkan dan nyaman dipakai di bawah sunscreen maupun makeup.",
+    ingredients: "Sodium Hyaluronate, Aloe Barbadensis, Glycerin, Panthenol",
+    imageUrl: "https://placehold.co/600x600/cffafe/155e75?text=Water+Cream",
+    isActive: true,
+  },
+
+  // 25-30: Sunscreen
+  {
+    name: "Glowify Aqua UV Shield SPF 50 PA++++",
+    slug: "glowify-aqua-uv-shield-spf50",
+    category: "sunscreen",
+    skinType: "all",
+    concern: "dullness",
+    price: 99000,
+    description:
+      "Sunscreen bertekstur water-gel tanpa whitecast yang melindungi kulit dari sinar UVA dan UVB.",
+    ingredients: "UV Filters, Niacinamide, Hyaluronic Acid, Vitamin E",
+    imageUrl: "https://placehold.co/600x600/ffedd5/9a3412?text=Aqua+Sunscreen",
+    isActive: true,
+  },
+  {
+    name: "Glowify Matte Sebum Sun Gel SPF 50",
+    slug: "glowify-matte-sebum-sun-gel-spf50",
+    category: "sunscreen",
+    skinType: "oily",
+    concern: "acne",
+    price: 104000,
+    description:
+      "Sunscreen dengan hasil akhir matte yang tidak menyumbat pori dan cocok untuk kulit berminyak.",
+    ingredients: "UV Filters, Silica, Tea Tree Extract, Centella Asiatica",
+    imageUrl: "https://placehold.co/600x600/dcfce7/14532d?text=Matte+Sunscreen",
+    isActive: true,
+  },
+  {
+    name: "Glowify Mineral Physical Sunscreen SPF 45",
+    slug: "glowify-mineral-physical-sunscreen-spf45",
+    category: "sunscreen",
