@@ -399,3 +399,48 @@ const SEED_PRODUCTS = [
     price: 120000,
     description:
       "Sunscreen harian dengan antioksidan dan peptide untuk membantu mencegah penuaan dini akibat sinar UV.",
+    ingredients: "UV Filters, Peptide Complex, Vitamin E, Coenzyme Q10",
+    imageUrl: "https://placehold.co/600x600/fae8ff/701a75?text=Peptide+Sunscreen",
+    isActive: true,
+  },
+];
+
+const SEED_PARTNERS = [
+  {
+    businessName: "Klinik Estetika Cantika",
+    partnerType: "klinik",
+    contactName: "dr. Nadia Putri",
+    phone: "081234567890",
+    email: "nadia@klinikcantika.id",
+    address: "Jl. Sudirman No. 45, Bandar Lampung",
+    notes: "Tertarik menyediakan paket Glowify untuk pasien pasca-treatment.",
+    status: "approved",
+  },
+  {
+    businessName: "Toko Kosmetik Mekar",
+    partnerType: "toko",
+    contactName: "Rina Wijaya",
+    phone: "081298765432",
+    email: "mekar.beauty@gmail.com",
+    address: "Jl. Ahmad Yani No. 12, Metro",
+    notes: "Ingin menjadi stokis resmi untuk area Metro dan sekitarnya.",
+    status: "pending",
+  },
+  {
+    businessName: "GlowShop Reseller Lampung",
+    partnerType: "reseller",
+    contactName: "Dimas Pratama",
+    phone: "085611223344",
+    email: "dimas.glowshop@gmail.com",
+    address: "Jl. Teuku Umar No. 88, Bandar Lampung",
+    notes: "Fokus penjualan melalui marketplace dan live streaming.",
+    status: "pending",
+  },
+  {
+    businessName: "Apotek Sehat Sentosa",
+    partnerType: "toko",
+    contactName: "Budi Santoso",
+    phone: "082144556677",
+    email: "apotek.sentosa@yahoo.com",
+    address: "Jl. Kartini No. 5, Pringsewu",
+    notes: "Pengajuan tahap awal, menunggu kelengkapan dokumen izin usaha.",
