@@ -444,3 +444,48 @@ const SEED_PARTNERS = [
     email: "apotek.sentosa@yahoo.com",
     address: "Jl. Kartini No. 5, Pringsewu",
     notes: "Pengajuan tahap awal, menunggu kelengkapan dokumen izin usaha.",
+    status: "rejected",
+  },
+];
+
+async function main() {
+  const passwordHash = await bcrypt.hash("admin123", 10);
+
+  await prisma.admin.upsert({
+    where: { email: "admin@glowify.id" },
+    update: { name: "Admin Glowify", passwordHash },
+    create: {
+      email: "admin@glowify.id",
+      name: "Admin Glowify",
+      passwordHash,
+    },
+  });
+
+  for (const product of SEED_PRODUCTS) {
+    await prisma.product.upsert({
+      where: { slug: product.slug },
+      update: product,
+      create: product,
+    });
+  }
+
+  const existingPartners = await prisma.partnerApplication.count();
+  if (existingPartners === 0) {
+    await prisma.partnerApplication.createMany({
+      data: SEED_PARTNERS,
+    });
+  }
+
+  console.log(
+    `Seed selesai: 1 admin, ${SEED_PRODUCTS.length} produk, ${SEED_PARTNERS.length} pengajuan mitra.`
+  );
+}
+
+main()
+  .catch((err) => {
+    console.error("Gagal menjalankan seed:", err);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
