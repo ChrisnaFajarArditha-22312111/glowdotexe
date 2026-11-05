@@ -14,3 +14,20 @@ const createProductSchema = z.object({
   description: z.string().min(5, "Deskripsi minimal 5 karakter"),
   ingredients: z.string().min(3, "Kandungan minimal 3 karakter"),
   imageUrl: z.string().url("imageUrl harus berupa URL valid"),
+  isActive: z.boolean().optional().default(true),
+});
+
+function toSlug(value: string) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const category = searchParams.get("category");
+  const skinType = searchParams.get("skinType");
+  const concern = searchParams.get("concern");
+  const q = searchParams.get("q");
