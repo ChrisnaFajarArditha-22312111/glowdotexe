@@ -64,3 +64,19 @@ export async function GET(req: NextRequest) {
   });
 
   return ok(products);
+}
+
+export async function POST(req: NextRequest) {
+  const admin = await getAdminFromRequest(req);
+  if (!admin) {
+    return fail("Unauthorized", 401);
+  }
+
+  try {
+    const body = await req.json();
+    const parsed = createProductSchema.safeParse(body);
+    if (!parsed.success) {
+      return handleZodError(parsed.error);
+    }
+
+    const baseSlug = toSlug(parsed.data.slug || parsed.data.name);
