@@ -47,3 +47,20 @@ export async function GET(req: NextRequest) {
     where.concern = concern;
   }
   if (q) {
+    where.AND = [
+      {
+        OR: [
+          { name: { contains: q } },
+          { description: { contains: q } },
+          { ingredients: { contains: q } },
+        ],
+      },
+    ];
+  }
+
+  const products = await prisma.product.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+  });
+
+  return ok(products);
