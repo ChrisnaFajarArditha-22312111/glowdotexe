@@ -31,3 +31,19 @@ export async function GET(req: NextRequest) {
   const skinType = searchParams.get("skinType");
   const concern = searchParams.get("concern");
   const q = searchParams.get("q");
+  const includeInactive = searchParams.get("includeInactive") === "true";
+
+  const where: Record<string, unknown> = {};
+  if (!includeInactive) {
+    where.isActive = true;
+  }
+  if (category) {
+    where.category = category;
+  }
+  if (skinType) {
+    where.OR = [{ skinType }, { skinType: "all" }];
+  }
+  if (concern) {
+    where.concern = concern;
+  }
+  if (q) {
