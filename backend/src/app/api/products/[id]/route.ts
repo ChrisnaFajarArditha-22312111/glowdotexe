@@ -27,3 +27,18 @@ type RouteContext = { params: Promise<{ id: string }> };
 async function findProductByIdOrSlug(idOrSlug: string) {
   const numericId = Number(idOrSlug);
   if (!Number.isNaN(numericId) && Number.isInteger(numericId)) {
+    return prisma.product.findUnique({ where: { id: numericId } });
+  }
+  return prisma.product.findUnique({ where: { slug: idOrSlug } });
+}
+
+export async function GET(_req: NextRequest, context: RouteContext) {
+  const { id } = await context.params;
+  const product = await findProductByIdOrSlug(id);
+  if (!product) {
+    return fail("Produk tidak ditemukan", 404);
+  }
+  return ok(product);
+}
+
+export async function PATCH(req: NextRequest, context: RouteContext) {
