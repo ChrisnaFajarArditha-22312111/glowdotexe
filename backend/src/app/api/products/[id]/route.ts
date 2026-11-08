@@ -12,3 +12,18 @@ const updateProductSchema = z.object({
   skinType: z
     .enum(["oily", "dry", "combination", "sensitive", "all"])
     .optional(),
+  concern: z
+    .enum(["acne", "dullness", "aging", "barrier", "hydration"])
+    .optional(),
+  price: z.coerce.number().int().positive().optional(),
+  description: z.string().min(5).optional(),
+  ingredients: z.string().min(3).optional(),
+  imageUrl: z.string().url().optional(),
+  isActive: z.boolean().optional(),
+});
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+async function findProductByIdOrSlug(idOrSlug: string) {
+  const numericId = Number(idOrSlug);
+  if (!Number.isNaN(numericId) && Number.isInteger(numericId)) {
