@@ -71,3 +71,18 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
   }
 }
 
+export async function DELETE(req: NextRequest, context: RouteContext) {
+  const admin = await getAdminFromRequest(req);
+  if (!admin) {
+    return fail("Unauthorized", 401);
+  }
+
+  const { id } = await context.params;
+  const product = await findProductByIdOrSlug(id);
+  if (!product) {
+    return fail("Produk tidak ditemukan", 404);
+  }
+
+  await prisma.product.delete({ where: { id: product.id } });
+  return ok({ message: "Produk berhasil dihapus", id: product.id });
+}
