@@ -56,3 +56,18 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
   try {
     const body = await req.json();
     const parsed = updateProductSchema.safeParse(body);
+    if (!parsed.success) {
+      return handleZodError(parsed.error);
+    }
+
+    const updated = await prisma.product.update({
+      where: { id: product.id },
+      data: parsed.data,
+    });
+
+    return ok(updated);
+  } catch {
+    return fail("Gagal memperbarui produk", 500);
+  }
+}
+
