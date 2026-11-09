@@ -42,3 +42,17 @@ export async function GET(_req: NextRequest, context: RouteContext) {
 }
 
 export async function PATCH(req: NextRequest, context: RouteContext) {
+  const admin = await getAdminFromRequest(req);
+  if (!admin) {
+    return fail("Unauthorized", 401);
+  }
+
+  const { id } = await context.params;
+  const product = await findProductByIdOrSlug(id);
+  if (!product) {
+    return fail("Produk tidak ditemukan", 404);
+  }
+
+  try {
+    const body = await req.json();
+    const parsed = updateProductSchema.safeParse(body);
