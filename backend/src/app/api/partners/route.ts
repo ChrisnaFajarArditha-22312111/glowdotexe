@@ -19,3 +19,13 @@ export async function GET(req: NextRequest) {
   if (!admin) {
     return fail("Unauthorized", 401);
   }
+
+  const { searchParams } = new URL(req.url);
+  const status = searchParams.get("status");
+
+  const partners = await prisma.partnerApplication.findMany({
+    where: status ? { status } : undefined,
+    orderBy: { createdAt: "desc" },
+  });
+
+  return ok(partners);
