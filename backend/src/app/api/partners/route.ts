@@ -8,3 +8,14 @@ const createPartnerSchema = z.object({
   businessName: z.string().min(2, "Nama usaha minimal 2 karakter"),
   partnerType: z.enum(["klinik", "toko", "reseller"]),
   contactName: z.string().min(2, "Nama kontak minimal 2 karakter"),
+  phone: z.string().min(8, "Nomor telepon minimal 8 digit"),
+  email: z.string().email("Format email tidak valid"),
+  address: z.string().min(5, "Alamat minimal 5 karakter"),
+  notes: z.string().optional(),
+});
+
+export async function GET(req: NextRequest) {
+  const admin = await getAdminFromRequest(req);
+  if (!admin) {
+    return fail("Unauthorized", 401);
+  }
