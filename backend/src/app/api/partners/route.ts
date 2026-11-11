@@ -40,3 +40,14 @@ export async function POST(req: NextRequest) {
     }
 
     const created = await prisma.partnerApplication.create({
+      data: {
+        ...parsed.data,
+        status: "pending",
+      },
+    });
+
+    return ok(created, 201);
+  } catch {
+    return fail("Gagal mengirim pengajuan mitra", 500);
+  }
+}
