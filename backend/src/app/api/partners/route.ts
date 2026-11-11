@@ -29,3 +29,14 @@ export async function GET(req: NextRequest) {
   });
 
   return ok(partners);
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const parsed = createPartnerSchema.safeParse(body);
+    if (!parsed.success) {
+      return handleZodError(parsed.error);
+    }
+
+    const created = await prisma.partnerApplication.create({
