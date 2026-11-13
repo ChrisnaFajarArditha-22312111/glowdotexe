@@ -37,3 +37,13 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
       return handleZodError(parsed.error);
     }
 
+    const updated = await prisma.partnerApplication.update({
+      where: { id: numericId },
+      data: parsed.data,
+    });
+
+    return ok(updated);
+  } catch {
+    return fail("Gagal memperbarui status mitra", 500);
+  }
+}
