@@ -17,3 +17,13 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     return fail("Unauthorized", 401);
   }
 
+  const { id } = await context.params;
+  const numericId = Number(id);
+  if (Number.isNaN(numericId) || !Number.isInteger(numericId)) {
+    return fail("ID mitra tidak valid", 400);
+  }
+
+  const existing = await prisma.partnerApplication.findUnique({
+    where: { id: numericId },
+  });
+  if (!existing) {
