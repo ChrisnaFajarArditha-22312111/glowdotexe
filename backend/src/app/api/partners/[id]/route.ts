@@ -27,3 +27,13 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     where: { id: numericId },
   });
   if (!existing) {
+    return fail("Pengajuan mitra tidak ditemukan", 404);
+  }
+
+  try {
+    const body = await req.json();
+    const parsed = updatePartnerSchema.safeParse(body);
+    if (!parsed.success) {
+      return handleZodError(parsed.error);
+    }
+
