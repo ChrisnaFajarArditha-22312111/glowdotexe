@@ -45,3 +45,26 @@ const ROUTINE_TIPS: Record<
     ],
   },
   combination: {
+    summary:
+      "Kulit kombinasi membutuhkan keseimbangan antara kontrol sebum di area T-zone dan hidrasi di area pipi.",
+    morning: [
+      "Gunakan gentle cleanser",
+      "Aplikasikan serum Niacinamide untuk meratakan minyak & mencerahkan",
+      "Pakai moisturizer tekstur gel-cream",
+      "Akhiri dengan sunscreen ringan",
+    ],
+    night: [
+      "Bersihkan wajah secara menyeluruh",
+      "Gunakan toner penenang",
+      "Aplikasikan serum sesuai keluhan utama",
+      "Gunakan pelembap secukupnya",
+    ],
+  },
+  sensitive: {
+    summary:
+      "Kulit sensitif perlu fokus memperkuat skin barrier dengan bahan penenang seperti Centella Asiatica dan Panthenol.",
+    morning: [
+      "Cuci muka dengan amino gentle cleanser",
+      "Gunakan cica calming toner",
+      "Oleskan pelembap barrier/ceramide",
+      "Lindungi dengan sunscreen",
