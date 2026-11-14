@@ -21,3 +21,27 @@ const ROUTINE_TIPS: Record<
       "Aplikasikan pelembap oil-free/gel",
       "Tutup dengan sunscreen SPF 50 tanpa whitecast",
     ],
+    night: [
+      "Bersihkan wajah menyeluruh",
+      "Gunakan toner penenang",
+      "Aplikasikan serum fokus jerawat/pori",
+      "Kunci dengan pelembap gel ringan",
+    ],
+  },
+  dry: {
+    summary:
+      "Kulit kering membutuhkan hidrasi berlapis dan kandungan pengunci kelembapan seperti Ceramide dan Hyaluronic Acid.",
+    morning: [
+      "Cuci muka dengan gentle cleanser tanpa SLS",
+      "Gunakan toner hidrasi",
+      "Aplikasikan serum pelembap/peptide",
+      "Kunci dengan ceramide moisturizer lalu sunscreen",
+    ],
+    night: [
+      "Bersihkan wajah dengan lembut",
+      "Layer toner hidrasi",
+      "Gunakan serum anti-aging atau barrier",
+      "Gunakan moisturizer kaya ceramide",
+    ],
+  },
+  combination: {
