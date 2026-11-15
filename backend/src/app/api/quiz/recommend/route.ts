@@ -68,3 +68,27 @@ const ROUTINE_TIPS: Record<
       "Gunakan cica calming toner",
       "Oleskan pelembap barrier/ceramide",
       "Lindungi dengan sunscreen",
+    ],
+    night: [
+      "Bersihkan wajah dengan lembut tanpa gosokan keras",
+      "Gunakan toner penenang",
+      "Aplikasikan moisturizer untuk pemulihan barrier",
+    ],
+  },
+};
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const parsed = quizSchema.safeParse(body);
+    if (!parsed.success) {
+      return handleZodError(parsed.error);
+    }
+
+    const { skinType, concern } = parsed.data;
+
+    const allProducts = await prisma.product.findMany({
+      where: { isActive: true },
+    });
+
+    const scored = allProducts
