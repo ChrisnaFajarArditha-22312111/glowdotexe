@@ -92,3 +92,27 @@ export async function POST(req: NextRequest) {
     });
 
     const scored = allProducts
+      .map((product) => {
+        let score = 0;
+        if (product.skinType === skinType) score += 2;
+        else if (product.skinType === "all") score += 1;
+        if (product.concern === concern) score += 2;
+        return { product, score };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map((item) => item.product);
+
+    const routine = ROUTINE_TIPS[skinType];
+
+    return ok({
+      skinType,
+      concern,
+      routine,
+      recommendedProducts: scored,
+    });
+  } catch {
+    return fail("Gagal memproses rekomendasi Skin Quiz", 500);
+  }
+}
