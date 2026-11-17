@@ -80,3 +80,24 @@ export async function POST(req: NextRequest) {
             .split(",")
             .some((ing) => lower.includes(ing.trim().split(" ")[0]))
       )
+      .slice(0, 3);
+
+    const suggestionText =
+      matched.length > 0
+        ? `Berdasarkan pertanyaan kamu, kamu bisa mempertimbangkan produk Glowify berikut:\n${matched
+            .map(
+              (p) =>
+                `• ${p.name} (Rp${p.price.toLocaleString("id-ID")}) — kandungan utama: ${p.ingredients}`
+            )
+            .join("\n")}`
+        : `Untuk perawatan dasar harian, gunakan urutan sederhana: Cleanser → Toner/Serum sesuai kebutuhan → Moisturizer → Sunscreen di pagi hari. Kamu juga bisa mencoba fitur Skin Quiz untuk rekomendasi yang lebih spesifik.`;
+
+    return ok({
+      reply: `Halo! Saya Glow AI. ${suggestionText}`,
+      source: "fallback",
+      suggestedProducts: matched,
+    });
+  } catch {
+    return fail("Gagal memproses konsultasi Glow AI", 500);
+  }
+}
