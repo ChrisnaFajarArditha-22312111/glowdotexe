@@ -39,3 +39,23 @@ export async function POST(req: NextRequest) {
         )
         .join("\n");
 
+      const geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `Kamu adalah Glow AI, asisten konsultasi skincare untuk website Glowify. Jawab dalam bahasa Indonesia yang ramah, ringkas, dan praktis. Jika relevan, rekomendasikan produk Glowify berikut:\n${productContext}\n\nPertanyaan pengguna: ${userMessage}`,
+                  },
+                ],
+              },
+            ],
+          }),
+        }
+      );
+
