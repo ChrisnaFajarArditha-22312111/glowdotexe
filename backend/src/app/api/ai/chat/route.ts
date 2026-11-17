@@ -59,3 +59,24 @@ export async function POST(req: NextRequest) {
         }
       );
 
+      if (geminiRes.ok) {
+        const geminiData = await geminiRes.json();
+        const reply =
+          geminiData?.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "Maaf, saya belum bisa memproses pertanyaan tersebut.";
+        return ok({ reply, source: "gemini" });
+      }
+    }
+
+    const lower = userMessage.toLowerCase();
+    const matched = products
+      .filter(
+        (p) =>
+          lower.includes(p.skinType) ||
+          lower.includes(p.concern) ||
+          lower.includes(p.category) ||
+          p.ingredients
+            .toLowerCase()
+            .split(",")
+            .some((ing) => lower.includes(ing.trim().split(" ")[0]))
+      )
