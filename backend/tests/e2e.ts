@@ -68,3 +68,26 @@ async function runTests() {
       throw err;
     }
   }
+
+  try {
+    await step("GET /api/health returns healthy", async () => {
+      const res = await request<{ status: string }>("/api/health");
+      assert.equal(res.status, 200);
+      assert.equal(res.body.success, true);
+      assert.equal(res.body.data?.status, "healthy");
+    });
+
+    await step("OPTIONS /api/products handles CORS for FE", async () => {
+      const res = await fetch(`${BASE_URL}/api/products`, {
+        method: "OPTIONS",
+        headers: { Origin: "http://localhost:3000" },
+      });
+      assert.equal(res.status, 204);
+      assert.equal(
+        res.headers.get("access-control-allow-origin"),
+        "http://localhost:3000"
+      );
+    });
+
+    await step("GET /api/products lists seeded products & filters", async () => {
+      const all = await request<Array<{ id: number; slug: string }>>(
