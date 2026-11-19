@@ -44,3 +44,27 @@ function startServer(): ChildProcess {
     stdio: "ignore",
     detached: true,
     env: { ...process.env, PORT },
+  });
+}
+
+async function runTests() {
+  let server: ChildProcess | null = null;
+  const externalServer = Boolean(process.env.E2E_BASE_URL);
+
+  if (!externalServer) {
+    console.log(`Memulai server E2E di ${BASE_URL}...`);
+    server = startServer();
+    await waitForServer();
+  }
+
+  let passed = 0;
+  async function step(name: string, fn: () => Promise<void>) {
+    try {
+      await fn();
+      passed += 1;
+      console.log(`✓ ${name}`);
+    } catch (err) {
+      console.error(`✗ ${name}`);
+      throw err;
+    }
+  }
