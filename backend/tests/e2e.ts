@@ -91,3 +91,27 @@ async function runTests() {
 
     await step("GET /api/products lists seeded products & filters", async () => {
       const all = await request<Array<{ id: number; slug: string }>>(
+        "/api/products"
+      );
+      assert.equal(all.status, 200);
+      assert.equal(all.body.success, true);
+      assert.ok((all.body.data?.length ?? 0) >= 30);
+
+      const filtered = await request<Array<{ category: string }>>(
+        "/api/products?category=serum"
+      );
+      assert.equal(filtered.status, 200);
+      assert.ok((filtered.body.data?.length ?? 0) >= 1);
+      assert.ok(filtered.body.data?.every((p) => p.category === "serum"));
+    });
+
+    await step("GET /api/products/[slug] returns product detail", async () => {
+      const res = await request<{ slug: string }>(
+        "/api/products/glowify-niacinamide-10-glow-serum"
+      );
+      assert.equal(res.status, 200);
+      assert.equal(res.body.data?.slug, "glowify-niacinamide-10-glow-serum");
+    });
+
+    await step("Protected routes reject unauthenticated requests", async () => {
+      const prodRes = await request("/api/products", {
