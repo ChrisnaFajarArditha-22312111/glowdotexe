@@ -115,3 +115,26 @@ async function runTests() {
 
     await step("Protected routes reject unauthenticated requests", async () => {
       const prodRes = await request("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "Unauthorized" }),
+      });
+      assert.equal(prodRes.status, 401);
+
+      const partnerRes = await request("/api/partners");
+      assert.equal(partnerRes.status, 401);
+    });
+
+    let adminToken = "";
+
+    await step("POST /api/auth/login rejects wrong password & accepts admin", async () => {
+      const bad = await request("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: "admin@glowify.id",
+          password: "wrong-password",
+        }),
+      });
+      assert.equal(bad.status, 401);
+
