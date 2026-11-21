@@ -162,3 +162,26 @@ async function runTests() {
       assert.equal(res.status, 200);
       assert.equal(res.body.data?.email, "admin@glowify.id");
     });
+
+    let createdProductId = 0;
+
+    await step("CMS Product CRUD (create -> read -> update -> delete)", async () => {
+      const createRes = await request<{ id: number; price: number }>(
+        "/api/products",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${adminToken}`,
+          },
+          body: JSON.stringify({
+            name: "Glowify E2E Test Serum",
+            category: "serum",
+            skinType: "all",
+            concern: "hydration",
+            price: 110000,
+            description: "Produk sementara untuk pengujian E2E.",
+            ingredients: "Hyaluronic Acid, Panthenol",
+            imageUrl: "https://placehold.co/600x600",
+          }),
+        }
