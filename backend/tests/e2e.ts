@@ -138,3 +138,27 @@ async function runTests() {
       });
       assert.equal(bad.status, 401);
 
+      const good = await request<{ token: string; admin: { email: string } }>(
+        "/api/auth/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: "admin@glowify.id",
+            password: "admin123",
+          }),
+        }
+      );
+      assert.equal(good.status, 200);
+      assert.equal(good.body.data?.admin.email, "admin@glowify.id");
+      assert.ok(good.body.data?.token);
+      adminToken = good.body.data.token;
+    });
+
+    await step("GET /api/auth/me verifies admin token", async () => {
+      const res = await request<{ email: string }>("/api/auth/me", {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.equal(res.status, 200);
+      assert.equal(res.body.data?.email, "admin@glowify.id");
+    });
