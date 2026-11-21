@@ -185,3 +185,27 @@ async function runTests() {
             imageUrl: "https://placehold.co/600x600",
           }),
         }
+      );
+      assert.equal(createRes.status, 201);
+      createdProductId = createRes.body.data!.id;
+
+      const patchRes = await request<{ price: number }>(
+        `/api/products/${createdProductId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${adminToken}`,
+          },
+          body: JSON.stringify({ price: 95000 }),
+        }
+      );
+      assert.equal(patchRes.status, 200);
+      assert.equal(patchRes.body.data?.price, 95000);
+
+      const delRes = await request(`/api/products/${createdProductId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      assert.equal(delRes.status, 200);
+
