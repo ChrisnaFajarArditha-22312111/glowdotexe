@@ -209,3 +209,26 @@ async function runTests() {
       });
       assert.equal(delRes.status, 200);
 
+      const afterDel = await request(`/api/products/${createdProductId}`);
+      assert.equal(afterDel.status, 404);
+    });
+
+    await step("Partner Flow (FE submit -> CMS list -> CMS approve)", async () => {
+      const submitRes = await request<{ id: number; status: string }>(
+        "/api/partners",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            businessName: "Klinik E2E Glow",
+            partnerType: "klinik",
+            contactName: "Tester E2E",
+            phone: "081200001111",
+            email: "e2e@klinikglow.id",
+            address: "Jl. Pengujian No. 1, Bandar Lampung",
+            notes: "Pengajuan dari E2E test",
+          }),
+        }
+      );
+      assert.equal(submitRes.status, 201);
+      assert.equal(submitRes.body.data?.status, "pending");
