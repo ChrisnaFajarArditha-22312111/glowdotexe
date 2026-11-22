@@ -232,3 +232,27 @@ async function runTests() {
       );
       assert.equal(submitRes.status, 201);
       assert.equal(submitRes.body.data?.status, "pending");
+      const partnerId = submitRes.body.data!.id;
+
+      const listRes = await request<Array<{ id: number }>>(
+        "/api/partners?status=pending",
+        {
+          headers: { Authorization: `Bearer ${adminToken}` },
+        }
+      );
+      assert.equal(listRes.status, 200);
+      assert.ok(listRes.body.data?.some((p) => p.id === partnerId));
+
+      const approveRes = await request<{ status: string }>(
+        `/api/partners/${partnerId}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${adminToken}`,
+          },
+          body: JSON.stringify({
+            status: "approved",
+            notes: "Disetujui oleh E2E test",
+          }),
+        }
