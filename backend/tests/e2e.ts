@@ -279,3 +279,27 @@ async function runTests() {
       const res = await request<{ reply: string }>("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "Kulit saya oily dan berjerawat, cocok pakai apa?",
+        }),
+      });
+      assert.equal(res.status, 200);
+      assert.ok((res.body.data?.reply.length ?? 0) > 10);
+    });
+
+    console.log(`\nSemua ${passed} E2E test berhasil!`);
+  } finally {
+    if (server?.pid) {
+      try {
+        process.kill(-server.pid, "SIGTERM");
+      } catch {
+        server.kill("SIGTERM");
+      }
+    }
+  }
+}
+
+runTests().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
