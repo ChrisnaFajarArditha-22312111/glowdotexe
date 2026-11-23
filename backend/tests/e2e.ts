@@ -256,3 +256,26 @@ async function runTests() {
             notes: "Disetujui oleh E2E test",
           }),
         }
+      );
+      assert.equal(approveRes.status, 200);
+      assert.equal(approveRes.body.data?.status, "approved");
+    });
+
+    await step("POST /api/quiz/recommend returns routine & products", async () => {
+      const res = await request<{
+        routine: { morning: string[]; night: string[] };
+        recommendedProducts: Array<{ id: number }>;
+      }>("/api/quiz/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ skinType: "oily", concern: "acne" }),
+      });
+      assert.equal(res.status, 200);
+      assert.ok((res.body.data?.routine.morning.length ?? 0) > 0);
+      assert.ok((res.body.data?.recommendedProducts.length ?? 0) > 0);
+    });
+
+    await step("POST /api/ai/chat returns skincare reply", async () => {
+      const res = await request<{ reply: string }>("/api/ai/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
