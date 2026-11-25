@@ -28,3 +28,13 @@ Backend REST API untuk proyek **Glowify** menggunakan **Next.js 15 App Router**,
 
 ## Akun Admin Default (Hasil Seed)
 - **Email:** `admin@glowify.id`
+- **Password:** `admin123`
+
+## Pemeriksaan, Build, & E2E Test
+```bash
+npm run lint
+npm run build
+npm run test:e2e
+```
+
+Lihat daftar lengkap endpoint dan contoh payload di [API_DOCS.md](API_DOCS.md).
