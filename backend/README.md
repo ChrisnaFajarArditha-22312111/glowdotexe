@@ -18,3 +18,13 @@ Backend REST API untuk proyek **Glowify** menggunakan **Next.js 15 App Router**,
    ```
 4. Buat tabel database dan isi data awal (seeding):
    ```bash
+   npm run db:push
+   npm run db:seed
+   ```
+5. Jalankan server development (port default `4000`):
+   ```bash
+   npm run dev
+   ```
+
+## Akun Admin Default (Hasil Seed)
+- **Email:** `admin@glowify.id`
