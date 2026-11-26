@@ -44,3 +44,26 @@ Akun admin default hasil seed:
 
 ## 3. Produk (Untuk Frontend & CMS)
 
+### List Produk
+- **GET** `/api/products`
+- Query opsional:
+  - `category`: `cleanser` | `toner` | `serum` | `moisturizer` | `sunscreen`
+  - `skinType`: `oily` | `dry` | `combination` | `sensitive` | `all`
+  - `concern`: `acne` | `dullness` | `aging` | `barrier` | `hydration`
+  - `q`: kata kunci pencarian nama/deskripsi/kandungan
+  - `includeInactive=true`: sertakan produk nonaktif (untuk CMS)
+
+### Detail Produk
+- **GET** `/api/products/[id]` *(bisa pakai ID angka atau slug)*
+
+### Tambah Produk *(Admin CMS)*
+- **POST** `/api/products`
+- Body:
+```json
+{
+  "name": "Glowify Vitamin C Serum",
+  "category": "serum",
+  "skinType": "combination",
+  "concern": "dullness",
+  "price": 125000,
+  "description": "Serum vitamin C untuk mencerahkan kulit.",
