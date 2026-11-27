@@ -67,3 +67,26 @@ Akun admin default hasil seed:
   "concern": "dullness",
   "price": 125000,
   "description": "Serum vitamin C untuk mencerahkan kulit.",
+  "ingredients": "Ascorbic Acid, Ferulic Acid, Vitamin E",
+  "imageUrl": "https://placehold.co/600x600",
+  "isActive": true
+}
+```
+
+### Edit Produk *(Admin CMS)*
+- **PATCH** `/api/products/[id]`
+
+### Hapus Produk *(Admin CMS)*
+- **DELETE** `/api/products/[id]`
+
+---
+
+## 4. Pendaftaran Mitra (Untuk Frontend & CMS)
+
+### Kirim Pengajuan Mitra *(Frontend)*
+- **POST** `/api/partners`
+- Body:
+```json
+{
+  "businessName": "Klinik Glow Lampung",
+  "partnerType": "klinik",
