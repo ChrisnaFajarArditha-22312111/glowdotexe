@@ -90,3 +90,26 @@ Akun admin default hasil seed:
 {
   "businessName": "Klinik Glow Lampung",
   "partnerType": "klinik",
+  "contactName": "Siti Aminah",
+  "phone": "08123456789",
+  "email": "halo@klinikglow.id",
+  "address": "Jl. Kartini No. 10, Bandar Lampung",
+  "notes": "Ingin kerja sama stok produk"
+}
+```
+Nilai `partnerType`: `klinik` | `toko` | `reseller`.
+
+### List Pengajuan Mitra *(Admin CMS)*
+- **GET** `/api/partners` *(opsional `?status=pending|approved|rejected`)*
+
+### Update Status Mitra *(Admin CMS)*
+- **PATCH** `/api/partners/[id]`
+- Body:
+```json
+{
+  "status": "approved",
+  "notes": "Disetujui untuk tahap pengiriman starter kit"
+}
+```
+
+---
