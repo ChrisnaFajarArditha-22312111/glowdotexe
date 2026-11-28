@@ -113,3 +113,26 @@ Nilai `partnerType`: `klinik` | `toko` | `reseller`.
 ```
 
 ---
+
+## 5. Skin Quiz *(Frontend)*
+- **POST** `/api/quiz/recommend`
+- Body:
+```json
+{
+  "skinType": "oily",
+  "concern": "acne"
+}
+```
+- Response: `routine` (ringkasan, langkah pagi & malam) dan `recommendedProducts` (maksimal 4 produk yang paling cocok).
+
+---
+
+## 6. Glow AI *(Frontend)*
+- **POST** `/api/ai/chat`
+- Body:
+```json
+{
+  "message": "Kulit saya berminyak dan berjerawat, kandungan apa yang cocok?"
+}
+```
+- Jika `GEMINI_API_KEY` diisi di `.env`, jawaban berasal dari Gemini. Jika kosong, backend tetap membalas menggunakan rekomendasi lokal dari katalog database.
