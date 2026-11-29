@@ -42,3 +42,48 @@
         {
           "name": "Logout Admin CMS",
           "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Produk (Filter Opsional)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?category=serum"
+          }
+        },
+        {
+          "name": "Detail Produk (ID / Slug)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/glowify-niacinamide-10-glow-serum"
+          }
+        },
+        {
+          "name": "Tambah Produk (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Glowify Vitamin C Serum\",\n  \"category\": \"serum\",\n  \"skinType\": \"combination\",\n  \"concern\": \"dullness\",\n  \"price\": 125000,\n  \"description\": \"Serum vitamin C untuk mencerahkan kulit kusam.\",\n  \"ingredients\": \"Ethyl Ascorbic Acid 15%, Ferulic Acid\",\n  \"imageUrl\": \"https://placehold.co/600x600\",\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Edit Produk (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
