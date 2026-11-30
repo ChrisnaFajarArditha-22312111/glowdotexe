@@ -2,7 +2,7 @@
 
 ### Kenali kulitmu. Temukan Glow Terbaikmu..
 
-GLOWIFY adalah website skincare yang membantu pengguna memahami kebutuhan kulit mereka. Melalui fitur konsultasi AI, pengguna dapat memperoleh rekomendasi produk dan rutinitas perawatan kulit yang sesuai. Glowify dibuat untuk mengetahui perawatan kulit menjadi lebih mudah, praktis, dan personal. Selain itu, Glowify menyediakan fitur Skin Quiz untuk membantu mengenali jenis dan permasalahan kulit pengguna. Pengguna juga dapat menjelajahi katalog produk, melihat harga, serta menambahkan produk ke keranjang belanja.
+GLOWIFY adalah website skincare yang membantu pengguna memahami kebutuhan kulit mereka. Melalui fitur konsultasi AI, pengguna dapat memperoleh rekomendasi produk dan rutinitas perawatan kulit yang sesuai. Glowify dibuat untuk mengetahui perawatan kulit menjadi lebih mudah, praktis, dan personal. Selain itu, Pengguna juga dapat menjelajahi katalog produk, melihat harga, serta menambahkan produk ke keranjang belanja.
 
 Proyek ini dikerjakan oleh tiga orang dengan fokus **frontend, backend, dan CMS**. Repository ini menjadi tempat pengembangan bersama sekaligus arsip dokumentasi pengerjaan setiap anggota.
 
@@ -10,7 +10,6 @@ Proyek ini dikerjakan oleh tiga orang dengan fokus **frontend, backend, dan CMS*
 
 | Fitur | Kegunaan |
 | --- | --- |
-| Skin Quiz | Menjawab pertanyaan tentang kulit untuk mendapat saran rutinitas dan produk. |
 | Glow AI | Bertanya tentang kandungan produk dan perawatan kulit sehari-hari. |
 | Katalog & keranjang | Menelusuri produk berdasarkan kategori dan menyimpan produk pilihan. |
 | Pendaftaran mitra | Mengirim pengajuan kerja sama untuk klinik, toko, atau reseller. |
