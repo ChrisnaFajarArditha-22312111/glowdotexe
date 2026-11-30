@@ -6,6 +6,11 @@ const BASE_URL = process.env.E2E_BASE_URL || `http://localhost:${PORT}`;
 
 interface ApiResponse<T = unknown> {
   success: boolean;
+  metadata?: {
+    message: string;
+    status: number;
+  };
+  status?: number;
   data?: T;
   message?: string;
 }
@@ -74,6 +79,9 @@ async function runTests() {
       const res = await request<{ status: string }>("/api/health");
       assert.equal(res.status, 200);
       assert.equal(res.body.success, true);
+      assert.equal(res.body.status, 200);
+      assert.equal(res.body.metadata?.status, 200);
+      assert.equal(res.body.metadata?.message, "Success");
       assert.equal(res.body.data?.status, "healthy");
     });
 
@@ -187,7 +195,31 @@ async function runTests() {
         }
       );
       assert.equal(createRes.status, 201);
+      assert.equal(createRes.body.status, 201);
+      assert.equal(createRes.body.metadata?.status, 201);
       createdProductId = createRes.body.data!.id;
+
+      const conflictRes = await request("/api/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({
+          name: "Glowify Duplicate Slug Serum",
+          slug: "glowify-niacinamide-10-glow-serum",
+          category: "serum",
+          skinType: "all",
+          concern: "dullness",
+          price: 110000,
+          description: "Uji konflik slug produk 409.",
+          ingredients: "Niacinamide",
+          imageUrl: "https://placehold.co/600x600",
+        }),
+      });
+      assert.equal(conflictRes.status, 409);
+      assert.equal(conflictRes.body.status, 409);
+      assert.equal(conflictRes.body.metadata?.status, 409);
 
       const patchRes = await request<{ price: number }>(
         `/api/products/${createdProductId}`,
@@ -233,6 +265,21 @@ async function runTests() {
       assert.equal(submitRes.status, 201);
       assert.equal(submitRes.body.data?.status, "pending");
       const partnerId = submitRes.body.data!.id;
+
+      const duplicatePartnerRes = await request("/api/partners", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          businessName: "Klinik E2E Glow",
+          partnerType: "klinik",
+          contactName: "Tester E2E",
+          phone: "081200001111",
+          email: "e2e@klinikglow.id",
+          address: "Jl. Pengujian No. 1, Bandar Lampung",
+        }),
+      });
+      assert.equal(duplicatePartnerRes.status, 409);
+      assert.equal(duplicatePartnerRes.body.metadata?.status, 409);
 
       const listRes = await request<Array<{ id: number }>>(
         "/api/partners?status=pending",
