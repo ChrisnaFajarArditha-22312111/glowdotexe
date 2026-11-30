@@ -2,13 +2,23 @@
 
 Base URL lokal: `http://localhost:4000`
 
-Semua response menggunakan format konsisten:
+Semua response menggunakan `NextResponse` dengan format konsisten:
 ```json
-// Sukses
-{ "success": true, "data": ... }
+// Sukses (HTTP 200 / 201)
+{
+  "success": true,
+  "metadata": { "message": "Success", "status": 200 },
+  "status": 200,
+  "data": ...
+}
 
-// Error
-{ "success": false, "message": "Pesan error" }
+// Error (HTTP 400 / 401 / 404 / 409 / 500)
+{
+  "success": false,
+  "metadata": { "message": "Pesan error", "status": 400 },
+  "status": 400,
+  "message": "Pesan error"
+}
 ```
 
 ---
@@ -72,6 +82,7 @@ Akun admin default hasil seed:
   "isActive": true
 }
 ```
+- Mengembalikan `201` jika berhasil, atau `409 Conflict` jika `slug` yang dikirim sudah digunakan.
 
 ### Edit Produk *(Admin CMS)*
 - **PATCH** `/api/products/[id]`
@@ -98,6 +109,7 @@ Akun admin default hasil seed:
 }
 ```
 Nilai `partnerType`: `klinik` | `toko` | `reseller`.
+- Mengembalikan `201` jika berhasil, atau `409 Conflict` jika sudah ada pengajuan berstatus `pending` dengan `email` yang sama.
 
 ### List Pengajuan Mitra *(Admin CMS)*
 - **GET** `/api/partners` *(opsional `?status=pending|approved|rejected`)*
