@@ -1,15 +1,25 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
-export function ok<T>(data: T, status = 200) {
-  return NextResponse.json({ success: true, data }, { status });
+export interface ResponseMetadata {
+  message: string;
+  status: number;
+}
+
+export function ok<T>(data: T, status = 200, message = "Success") {
+  const metadata: ResponseMetadata = { message, status };
+  return NextResponse.json(
+    { success: true, metadata, status, data },
+    { status }
+  );
 }
 
 export function fail(message: string, status = 400, details?: unknown) {
+  const metadata: ResponseMetadata = { message, status };
   return NextResponse.json(
     details !== undefined
-      ? { success: false, message, details }
-      : { success: false, message },
+      ? { success: false, metadata, status, message, details }
+      : { success: false, metadata, status, message },
     { status }
   );
 }
