@@ -83,6 +83,9 @@ export async function POST(req: NextRequest) {
     const existing = await prisma.product.findUnique({
       where: { slug: baseSlug },
     });
+    if (existing && parsed.data.slug) {
+      return fail("Slug produk sudah digunakan", 409);
+    }
     const finalSlug = existing ? `${baseSlug}-${Date.now()}` : baseSlug;
 
     const created = await prisma.product.create({
@@ -92,7 +95,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return ok(created, 201);
+    return ok(created, 201, "Produk berhasil dibuat");
   } catch {
     return fail("Gagal membuat produk", 500);
   }
