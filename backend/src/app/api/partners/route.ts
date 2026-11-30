@@ -39,6 +39,19 @@ export async function POST(req: NextRequest) {
       return handleZodError(parsed.error);
     }
 
+    const pendingExisting = await prisma.partnerApplication.findFirst({
+      where: {
+        email: parsed.data.email,
+        status: "pending",
+      },
+    });
+    if (pendingExisting) {
+      return fail(
+        "Pengajuan mitra dengan email ini masih dalam proses review",
+        409
+      );
+    }
+
     const created = await prisma.partnerApplication.create({
       data: {
         ...parsed.data,
@@ -46,7 +59,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return ok(created, 201);
+    return ok(created, 201, "Pengajuan mitra berhasil dikirim");
   } catch {
     return fail("Gagal mengirim pengajuan mitra", 500);
   }
