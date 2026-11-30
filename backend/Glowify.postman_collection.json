@@ -131,3 +131,48 @@
         {
           "name": "Update Status Mitra (Admin)",
           "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"notes\": \"Disetujui untuk pengiriman starter kit\"\n}"
+            },
+            "url": "{{baseUrl}}/api/partners/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skin Quiz & Glow AI",
+      "item": [
+        {
+          "name": "Rekomendasi Skin Quiz",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skinType\": \"oily\",\n  \"concern\": \"acne\"\n}"
+            },
+            "url": "{{baseUrl}}/api/quiz/recommend"
+          }
+        },
+        {
+          "name": "Konsultasi Glow AI",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Kulit saya oily dan berjerawat, cocok pakai apa?\"\n}"
+            },
+            "url": "{{baseUrl}}/api/ai/chat"
+          }
+        }
+      ]
+    }
+  ]
+}
