@@ -16,6 +16,9 @@
   /* Typography */
   --font-sans: var(--font-geist-sans);
 
+  /* Spacing */
+  --spacing: 0.25rem;
+
   /* Border radius */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
