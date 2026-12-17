@@ -1,26 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FormField } from "@/components/ui/form-field";
+import { loginAction, type LoginState } from "./actions";
+
+const initialState: LoginState = {
+  error: null,
+};
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-
-    if (!email.trim() || !password.trim()) {
-      setError("Email dan password wajib diisi.");
-      return;
-    }
-
-    setError("Autentikasi belum terhubung ke backend.");
-  }
+  const [state, formAction, isPending] = useActionState(
+    loginAction,
+    initialState,
+  );
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -34,7 +28,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={formAction} className="space-y-4">
           <FormField
             label="Email"
             name="email"
@@ -42,8 +36,6 @@ export default function LoginPage() {
             placeholder="Masukkan email"
             autoComplete="username"
             required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
           />
 
           <FormField
@@ -53,18 +45,20 @@ export default function LoginPage() {
             placeholder="Masukkan password"
             autoComplete="current-password"
             required
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
           />
 
-          {error && (
+          {state.error && (
             <p role="alert" className="text-sm text-danger">
-              {error}
+              {state.error}
             </p>
           )}
 
-          <Button type="submit" className="w-full">
-            Masuk
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isPending}
+          >
+            {isPending ? "Memproses..." : "Masuk"}
           </Button>
         </form>
       </Card>
